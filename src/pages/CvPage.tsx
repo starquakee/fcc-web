@@ -26,11 +26,7 @@ export function CvPage() {
       </Reveal>
 
       <Reveal>
-        <TimelineSection
-          entries={profile.timeline}
-          experienceLabel={text.common.experience}
-          educationLabel={text.common.education}
-        />
+        <TimelineSection entries={profile.timeline} headingLevel="h2" />
       </Reveal>
 
       <Reveal>

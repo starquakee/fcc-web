@@ -6,10 +6,6 @@ import { siteText } from "../content/siteText";
 import { useDocumentMeta } from "../hooks/useDocumentMeta";
 import { useLanguage } from "../i18n";
 
-function formatIndex(value: number) {
-  return String(value).padStart(2, "0");
-}
-
 export function PublicationsPage() {
   const { locale } = useLanguage();
   const text = siteText[locale];
@@ -26,17 +22,14 @@ export function PublicationsPage() {
       </Reveal>
 
       <Reveal stagger={90} className="work-index">
-        {publications.map((publication, i) => (
+        {publications.map((publication) => (
           <WorkCard
             headingLevel="h2"
             key={publication.slug}
-            index={formatIndex(i + 1)}
             title={publication.title}
             subtitle={publication.venue}
             summary={publication.abstract}
-            tags={publication.tags}
             meta={publication.year}
-            tagsLabel={text.common.tags}
             links={[
               { label: text.common.readPaper, href: publication.pdfUrl },
               ...(publication.codeUrl ? [{ label: text.common.viewCode, href: publication.codeUrl }] : []),
@@ -47,12 +40,10 @@ export function PublicationsPage() {
 
       <Reveal className="note-duo">
         <article>
-          <span className="eyebrow">{text.common.currentPositioning}</span>
           <h2>{profile.shortRole}</h2>
           <p>{profile.extendedBio}</p>
         </article>
         <article>
-          <span className="eyebrow">{text.common.researchIdentity}</span>
           <h2>{text.publications.noteTitle}</h2>
           <p>{text.publications.noteHeading}</p>
         </article>

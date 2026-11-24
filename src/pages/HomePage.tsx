@@ -11,10 +11,6 @@ import { useLanguage } from "../i18n";
 import { getResponsiveImageProps, imageSizes } from "../lib/responsiveImages";
 import { withoutSentenceStops } from "../lib/text";
 
-function formatIndex(value: number) {
-  return String(value).padStart(2, "0");
-}
-
 export function HomePage() {
   const { locale } = useLanguage();
   const text = siteText[locale];
@@ -38,15 +34,13 @@ export function HomePage() {
     {
       label: locale === "zh" ? "联系方式" : "Contact",
       value: profile.email,
+      href: `mailto:${profile.email}`,
     },
   ];
 
   return (
     <div className="page-stack">
       <header className="hero">
-        <Reveal variant="fade" className="hero__topline">
-          <span className="hero__location mono-label">{profile.location}</span>
-        </Reveal>
         <h1 className="hero__title">
           {withoutSentenceStops(profile.heroTitle).split("\n").map((line, i) => (
             <span key={i} className="line-mask">
@@ -56,24 +50,35 @@ export function HomePage() {
             </span>
           ))}
         </h1>
-        <Reveal delay={250} className="hero__grid">
+        <Reveal delay={220} className="hero__grid">
           <dl className="hero-facts">
             {heroFacts.map((fact) => (
               <div key={fact.label} className="hero-facts__row">
                 <dt className="mono-label">{fact.label}</dt>
-                <dd className="hero-facts__value">{fact.value}</dd>
+                <dd className="hero-facts__value">
+                  {fact.href ? (
+                    <a href={fact.href} className="text-link">
+                      {fact.value}
+                    </a>
+                  ) : (
+                    fact.value
+                  )}
+                </dd>
               </div>
             ))}
           </dl>
           <figure className="hero__portrait">
-            <img
-              {...getResponsiveImageProps(profile.portrait, imageSizes.portrait)}
-              alt={locale === "zh" ? "冯晨晨头像" : "Portrait of Chenchen Feng"}
-              decoding="async"
-            />
+            <div className="hero__portrait-frame">
+              <img
+                {...getResponsiveImageProps(profile.portrait, imageSizes.portrait)}
+                alt={locale === "zh" ? "冯晨晨头像" : "Portrait of Chenchen Feng"}
+                decoding="async"
+              />
+            </div>
+            <figcaption className="hero__caption mono-label">{profile.location}</figcaption>
           </figure>
         </Reveal>
-        <Reveal delay={400} stagger={90} className="stats-strip">
+        <Reveal delay={360} stagger={85} className="stats-strip">
           {profile.heroStats.map((item) => (
             <div key={item.label} className="stats-strip__cell">
               <span className="stats-strip__value">{item.value}</span>
@@ -86,22 +91,15 @@ export function HomePage() {
       <section>
         <Reveal className="section-header">
           <h2 className="section-header__title">{text.home.selectedWorkTitle}</h2>
-          <span className="section-header__meta">
-            {formatIndex(publications.length)}
-          </span>
         </Reveal>
         <Reveal stagger={90} className="work-index">
-          {publications.map((publication, i) => (
+          {publications.map((publication) => (
             <WorkCard
               key={publication.slug}
-              index={formatIndex(i + 1)}
-              eyebrow={text.common.publication}
               title={publication.title}
               subtitle={publication.venue}
               summary={withoutSentenceStops(publication.summary)}
-              tags={publication.tags}
               meta={publication.year}
-              tagsLabel={text.common.tags}
               links={[
                 { label: text.common.readPaper, href: publication.pdfUrl },
                 ...(publication.codeUrl ? [{ label: text.common.code, href: publication.codeUrl }] : []),
@@ -136,12 +134,11 @@ export function HomePage() {
         </Reveal>
         <Reveal>
           <TimelineSection
+            headingLevel="h3"
             entries={profile.timeline.map((entry) => ({
               ...entry,
               body: entry.body.map(withoutSentenceStops),
             }))}
-            experienceLabel={text.common.experience}
-            educationLabel={text.common.education}
           />
         </Reveal>
       </section>
@@ -150,10 +147,13 @@ export function HomePage() {
         <Reveal className="section-header">
           <h2 className="section-header__title">{text.home.contactTitle}</h2>
         </Reveal>
-        <Reveal stagger={90} className="contact-list">
+        <Reveal stagger={75} className="contact-list">
           {socialLinks.map((link) => (
             <a key={link.label} href={link.href} className="contact-row" target="_blank" rel="noreferrer">
-              <strong>{link.label}</strong>
+              <div className="contact-row__text">
+                <strong>{link.label}</strong>
+                <span className="contact-row__note">{withoutSentenceStops(link.note)}</span>
+              </div>
               <span className="contact-row__arrow" aria-hidden="true">
                 →
               </span>

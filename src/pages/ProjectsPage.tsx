@@ -5,10 +5,6 @@ import { siteText } from "../content/siteText";
 import { useDocumentMeta } from "../hooks/useDocumentMeta";
 import { useLanguage } from "../i18n";
 
-function formatIndex(value: number) {
-  return String(value).padStart(2, "0");
-}
-
 export function ProjectsPage() {
   const { locale } = useLanguage();
   const text = siteText[locale];
@@ -24,17 +20,13 @@ export function ProjectsPage() {
       </Reveal>
 
       <Reveal stagger={90} className="work-index">
-        {projects.map((project, i) => (
+        {projects.map((project) => (
           <WorkCard
             headingLevel="h2"
             key={project.slug}
-            index={formatIndex(i + 1)}
             title={project.title}
             subtitle={project.subtitle}
             summary={`${project.summary} ${project.impact}`}
-            tags={project.stack}
-            meta={text.common.implementation}
-            tagsLabel={text.common.tags}
             links={project.links}
           />
         ))}
