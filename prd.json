@@ -1,109 +1,94 @@
 {
-  "project": "Portfolio audit fixes",
-  "branchName": "codex/site-audit-fixes",
-  "description": "Sequentially repair audit items 1, 2, 3, 5, 6, 7, 8; canonical origin https://www.fengchenchen.top; publish each verified fix to origin/main.",
+  "project": "Editorial visual refresh inspired by tengfeima.com",
+  "branchName": "main",
+  "description": "Refresh fcc-web color palette, self-hosted Inter variable typography, Title Case navigation, and full-site casing restraint inspired by tengfeima.com.",
+  "commitFormat": "style(scope): summary",
   "userStories": [
     {
       "id": "US-001",
-      "title": "Vercel deep links and crawler files",
-      "description": "Repair audit item 1 using Vercel route rewrites and generated crawl files.",
+      "title": "Self-hosted Inter font, color tokens, and base typography refresh",
+      "description": "Install @fontsource-variable/inter, update :root color and typography tokens in src/styles/global.scss to the crisp white + forest-green/sage-neutral system, preserve Name Sans SC for Chinese greeting, and update AGENTS.md styling notes.",
+      "ownedPaths": [
+        "package.json",
+        "package-lock.json",
+        "src/main.tsx",
+        "src/styles/global.scss",
+        "AGENTS.md"
+      ],
+      "dependsOn": [],
       "acceptanceCriteria": [
-        "Existing production routes and notes return 200 without JS 404 redirect",
-        "Static resources retain MIME types and missing assets return 404",
-        "Robots and sitemap derive from route catalog and approved origin",
-        "Query and hash survive navigation and refresh",
-        "Build, content checks, and production verification pass"
+        "@fontsource-variable/inter is installed and imported in src/main.tsx with zero external font CDN requests",
+        ":root color tokens in src/styles/global.scss adopt #ffffff canvas, #f3f5f2 deep surface, #eef0eb raised/portrait backing, #1b211e ink, #36433c soft ink, #525b55 muted ink, #215b48 accent, #a2b8ab underline, and #d9ded9 hairline",
+        "--font-body and --font-display use Inter Variable with CJK fallbacks, font-synthesis: none, and tighter Latin heading tracking while preserving :lang(zh) Name Sans SC and 0 tracking",
+        "::selection uses #cfdfd5 background and #172b21 text",
+        "AGENTS.md styling description reflects the updated palette and Inter typography",
+        "npm run build, npm run check:content, and npm run test:e2e pass"
+      ],
+      "validationCommands": [
+        "npm run build",
+        "npm run check:content",
+        "npm run test:e2e"
       ],
       "priority": 1,
-      "passes": true,
-      "notes": "Released as 0ab0372. Vercel success; all 14 production HTTP checks passed, including 8 routes, robots/sitemap, MIME types and missing asset 404s. Local bilingual refresh preserved query/hash."
+      "passes": false,
+      "notes": ""
     },
     {
       "id": "US-002",
-      "title": "Canonical domain and share metadata",
-      "description": "Repair audit item 2 using shared site configuration and current deployment documentation.",
+      "title": "Header navigation Title Case and footer visual refresh",
+      "description": "Remove text-transform: uppercase from top-right navigation tabs and footer links in SiteShell.module.scss, switch nav/footer links to restrained sans-serif Title Case, and align sticky header and footer surfaces with the refreshed palette.",
+      "ownedPaths": [
+        "src/components/layout/SiteShell.module.scss"
+      ],
+      "dependsOn": [
+        "US-001"
+      ],
       "acceptanceCriteria": [
-        "Initial HTML and runtime metadata use https://www.fengchenchen.top",
-        "All share image URLs return images",
-        "No obsolete canonical/share origin remains in build",
-        "Build, content checks, browser, and production verification pass"
+        ".navLink removes text-transform: uppercase, uses --font-body at ~0.9rem with normal tracking, and transitions cleanly from muted ink to primary ink with --accent active indicator",
+        ".localeButton and .localeDivider match the refined sans-serif header rhythm",
+        ".brand uses tight Latin tracking (-0.04em) while preserving Name Sans SC for :lang(zh)",
+        ".headerWrap uses crisp white surface and subtle #e4e8e3 bottom border with no shadows or backdrop blur",
+        ".footer uses --paper-deep (#f3f5f2), .footerEmail uses --accent with subtle --underline hover polish, and .footerLinks a removes text-transform: uppercase",
+        "npm run build, npm run check:content, and npm run test:e2e pass"
+      ],
+      "validationCommands": [
+        "npm run build",
+        "npm run check:content",
+        "npm run test:e2e"
       ],
       "priority": 2,
-      "passes": true,
-      "notes": "Released 0f30b82; Vercel success. 16 local route/locale cases, live canonical with query/hash excluded, initial HTML metadata and all 4 live share image URLs passed."
+      "passes": false,
+      "notes": ""
     },
     {
       "id": "US-003",
-      "title": "Responsive images and stable article geometry",
-      "description": "Repair audit item 3 with reproducible WebP variants and dimensions while preserving originals.",
+      "title": "Full-site casing audit, link/button/card polish, and E2E check",
+      "description": "Remove all remaining text-transform: uppercase rules across global.scss, refine text links, buttons, arrow links, portrait frame, and WorkCard typography/hover states, and add a Playwright regression check verifying nav links are not uppercase.",
+      "ownedPaths": [
+        "src/styles/global.scss",
+        "src/components/cards/WorkCard.module.scss",
+        "tests/e2e/site.spec.ts"
+      ],
+      "dependsOn": [
+        "US-002"
+      ],
       "acceptanceCriteria": [
-        "First note cover served WebP is at most 100 KB",
-        "Responsive assets and reserved article image sizes work",
-        "Both languages and mobile/desktop visuals verified",
-        "Three-run mobile Lighthouse median compared to baseline",
-        "Build, content checks, and production verification pass"
+        "Zero text-transform: uppercase declarations remain in src/**/*.scss",
+        ".text-link uses --accent with soft resting --underline (#a2b8ab) deepening on hover/focus",
+        ".button and .arrow-link use clean sans-serif medium weight with natural casing and harmonious hover transitions",
+        ".hero__portrait-frame uses #eef0eb backing with subtle border for natural multiply blend",
+        "WorkCard.module.scss aligns heading tracking, spacing, and forest-green hover accents with the refreshed system",
+        "tests/e2e/site.spec.ts verifies primary navigation links do not compute text-transform: uppercase",
+        "npm run build, npm run check:content, and npm run test:e2e pass"
+      ],
+      "validationCommands": [
+        "npm run build",
+        "npm run check:content",
+        "npm run test:e2e"
       ],
       "priority": 3,
-      "passes": true,
-      "notes": "Released 0defdee; Vercel success; all31 live WebP byte/MIME checks passed. Median mobile notes score83->96, LCP4357->2487ms, CLS0; largest cover64752B."
-    },
-    {
-      "id": "US-004",
-      "title": "Separate bilingual note bodies",
-      "description": "Repair audit item 5 by splitting the existing mixed-language note without rewriting it.",
-      "acceptanceCriteria": [
-        "Locale chooses corresponding body while keeping the route",
-        "Original language-specific prose and image order preserved",
-        "All note images load",
-        "Build, content checks, browser, and production verification pass"
-      ],
-      "priority": 4,
-      "passes": true,
-      "notes": "Released eb39994; Vercel success. Both live localized documents exactly match committed Git blobs; article route200; same-route language switch and original text/image preservation verified."
-    },
-    {
-      "id": "US-005",
-      "title": "CV and language accessibility",
-      "description": "Repair audit item 6: semantic headings, real PDF download, deferred viewer, language state.",
-      "acceptanceCriteria": [
-        "CV and home heading hierarchy is correct",
-        "Download returns the current PDF with a meaningful filename",
-        "PDF viewer is lazy and remains usable",
-        "Language state and navigation label accessible in both locales",
-        "Build, content checks, browser, and production verification pass"
-      ],
-      "priority": 5,
-      "passes": true,
-      "notes": "Released3bff8eb; Vercel success; live headings,download,lazy viewer and ARIA states verified; live PDF matches source; local real download and accessibility100 passed."
-    },
-    {
-      "id": "US-006",
-      "title": "Behavioral validation and CI",
-      "description": "Repair audit item 7 with data/resource checks, browser smoke tests, and GitHub CI.",
-      "acceptanceCriteria": [
-        "No brittle source-string assertions substitute for behavior",
-        "Missing resources and wrong-origin fixture inputs are rejected",
-        "npm run test:e2e covers routes, locales, CV download and note bodies",
-        "Build, content checks, browser tests, GitHub CI, and production verification pass"
-      ],
-      "priority": 6,
-      "passes": true,
-      "notes": "Released 6e862bd; all32 local browser cases passed; GitHub CI42392893758 passed on Linux; Vercel success; all14 live route/asset/MIME/missing-file checks passed."
-    },
-    {
-      "id": "US-007",
-      "title": "Controlled dependency updates",
-      "description": "Repair audit item 8 without React/Router/Vite major migrations or forced upgrades.",
-      "acceptanceCriteria": [
-        "Compatible fixes resolve audit findings without hiding them",
-        "React remains 19, Router and Vite remain 7",
-        "Audit gate enabled after remediation",
-        "Clean install, build, content checks, browser tests, CI and production verification pass",
-        "Any major-migration blocker remains explicitly failing"
-      ],
-      "priority": 7,
-      "passes": true,
-      "notes": "Released 4dd17b1; clean install, audit zero, build/content/images and32 browser tests pass. GitHub CI42393540177 and Vercel success; all14 live HTTP checks, exact new bundle and PDF bytes verified."
+      "passes": false,
+      "notes": ""
     }
   ]
 }
