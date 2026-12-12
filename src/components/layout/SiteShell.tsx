@@ -34,7 +34,7 @@ export function SiteShell() {
       : isLocalPreview
         ? formatCounterMessage(text.footer.visitsPreview)
         : hasError
-          ? formatCounterMessage(text.footer.visitsUnavailable)
+          ? null
           : `${text.footer.visits}: ...`;
 
   return (
@@ -110,9 +110,11 @@ export function SiteShell() {
                 Bangumi
               </a>
             </div>
-            <div className={styles.footerCounter} aria-live="polite">
-              {visitCountText}
-            </div>
+            {visitCountText ? (
+              <div className={styles.footerCounter} aria-live="polite">
+                {visitCountText}
+              </div>
+            ) : null}
           </div>
         </div>
       </footer>

@@ -6,6 +6,7 @@ const SESSION_KEY = "fcc-web:visit-recorded";
 const READ_RETRY_DELAY_MS = 600;
 
 type CounterResponse = {
+  value?: number;
   count?: number;
 };
 
@@ -37,12 +38,13 @@ async function requestCounter(endpoint: string, signal: AbortSignal) {
   }
 
   const data = (await response.json()) as CounterResponse;
+  const nextCount = typeof data.value === "number" ? data.value : data.count;
 
-  if (typeof data.count !== "number") {
+  if (typeof nextCount !== "number") {
     throw new Error("Counter response did not include a count value");
   }
 
-  return data.count;
+  return nextCount;
 }
 
 async function readCounterWithRetry(endpoint: string, signal: AbortSignal) {
@@ -76,8 +78,8 @@ export function useVisitCounter() {
     }
 
     const shouldIncrement = readSessionFlag() !== "1";
-    const readEndpoint = `https://api.counterapi.dev/v1/${COUNTER_NAMESPACE}/${COUNTER_KEY}/`;
-    const incrementEndpoint = `${readEndpoint}up`;
+    const readEndpoint = `https://abacus.jasoncameron.dev/get/${COUNTER_NAMESPACE}/${COUNTER_KEY}`;
+    const incrementEndpoint = `https://abacus.jasoncameron.dev/hit/${COUNTER_NAMESPACE}/${COUNTER_KEY}`;
     const controller = new AbortController();
 
     async function loadCounter() {
