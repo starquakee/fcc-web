@@ -43,7 +43,15 @@ const test = base.extend({
 
 async function expectLocale(page: Page, locale: Locale) {
   await expect(page.locator("html")).toHaveAttribute("lang", locale);
-  await expect(page.getByRole("navigation", { name: siteText[locale].primaryNavigationLabel, exact: true })).toBeVisible();
+  const nav = page.getByRole("navigation", { name: siteText[locale].primaryNavigationLabel, exact: true });
+  await expect(nav).toBeVisible();
+  const navTransforms = await nav.locator("a").evaluateAll((links) =>
+    links.map((link) => getComputedStyle(link).textTransform),
+  );
+  expect(navTransforms.length).toBeGreaterThan(0);
+  for (const transform of navTransforms) {
+    expect(transform).toBe("none");
+  }
   await expect(page.getByRole("button", { name: "EN", exact: true })).toHaveAttribute("aria-pressed", String(locale === "en"));
   await expect(page.getByRole("button", { name: "中文", exact: true })).toHaveAttribute("aria-pressed", String(locale === "zh"));
   await expect.poll(() => page.evaluate(() => localStorage.getItem("fcc-web-locale"))).toBe(locale);

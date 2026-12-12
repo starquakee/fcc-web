@@ -87,8 +87,8 @@
         "npm run test:e2e"
       ],
       "priority": 3,
-      "passes": false,
-      "notes": ""
+      "passes": true,
+      "notes": "Removed all remaining text-transform: uppercase rules across src/**/*.scss, polished text links/buttons/arrow links/portrait frame/WorkCard, and added nav casing assertion to tests/e2e/site.spec.ts. Build, check:content, 32/32 E2E, and read-only review passed."
     }
   ]
 }

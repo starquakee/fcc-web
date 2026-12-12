@@ -20,3 +20,9 @@ Source PRD: tasks/prd-editorial-refresh.md
 ### 2026-12-12 — US-002 (Header navigation Title Case and footer visual refresh)
 - Updated `src/components/layout/SiteShell.module.scss`: removed `text-transform: uppercase` from `.navLink` and `.footerLinks a`, switched nav/locale/footer links to `var(--font-body)` with natural casing, refined `.headerWrap` (`#ffffff` + `#e4e8e3` border, no blur/shadow), `.brand` (`-0.04em` Latin tracking, preserved `Name Sans SC` for `:lang(zh)`), `.footer` (`--paper-deep`), and `.footerEmail` (`--accent` + `--underline` hover polish).
 - Validation: `npm run build`, `npm run check:content`, `npm run test:e2e` (32/32 passed), `git diff --check`, and independent read-only Reviewer `APPROVED`.
+
+### 2026-12-12 — US-003 (Full-site casing audit, link/button/card polish, and E2E check)
+- Removed all 5 remaining `text-transform: uppercase` rules in `src/styles/global.scss` (zero matches across `src/**/*.scss`).
+- Polished `.text-link` (`--accent` + `--underline`), `.button`, `.arrow-link`, `.hero__portrait-frame` (`#eef0eb` + `#e1e5e0` border), and `src/components/cards/WorkCard.module.scss` (`.title` weight `580`, `-0.025em` Latin tracking, `:focus-within` parity).
+- Added computed `text-transform: none` assertion on primary nav links inside `expectLocale` in `tests/e2e/site.spec.ts`.
+- Validation: `npm run build`, `npm run check:content`, `npm run test:e2e` (32/32 passed), `git diff --check`, and independent read-only Reviewer `APPROVED`.
