@@ -16,3 +16,7 @@ Source PRD: tasks/prd-editorial-refresh.md
 - Updated `:root` tokens and base typography in `src/styles/global.scss` (`#ffffff` / `#f3f5f2` / `#eef0eb` / `#1b211e` / `#36433c` / `#525b55` / `#215b48` / `#a2b8ab` / `#d9ded9`), `font-synthesis: none`, tighter Latin heading tracking, and `#cfdfd5` / `#172b21` selection while preserving `Name Sans SC` for `:lang(zh)`.
 - Updated `AGENTS.md` styling section to match.
 - Validation: `npm run build`, `npm run check:content`, `npm run test:e2e` (32/32 passed after `npx playwright install chromium`), `git diff --check`, and independent read-only Reviewer `APPROVED`.
+
+### 2026-12-12 — US-002 (Header navigation Title Case and footer visual refresh)
+- Updated `src/components/layout/SiteShell.module.scss`: removed `text-transform: uppercase` from `.navLink` and `.footerLinks a`, switched nav/locale/footer links to `var(--font-body)` with natural casing, refined `.headerWrap` (`#ffffff` + `#e4e8e3` border, no blur/shadow), `.brand` (`-0.04em` Latin tracking, preserved `Name Sans SC` for `:lang(zh)`), `.footer` (`--paper-deep`), and `.footerEmail` (`--accent` + `--underline` hover polish).
+- Validation: `npm run build`, `npm run check:content`, `npm run test:e2e` (32/32 passed), `git diff --check`, and independent read-only Reviewer `APPROVED`.
