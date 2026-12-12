@@ -10,3 +10,9 @@ Source PRD: tasks/prd-editorial-refresh.md
 - `Name Sans SC` (`/fonts/name-sans-sc.woff`) is a small Chinese subset used for `.hero__title:lang(zh)` and `.brand:lang(zh)` and must be preserved.
 
 ## Iteration Log
+
+### 2026-12-12 — US-001 (Self-hosted Inter font, color tokens, and base typography refresh)
+- Installed `@fontsource-variable/inter` (and uninstalled unused `@fontsource-variable/manrope`) in `package.json` / `package-lock.json`; updated `src/main.tsx`.
+- Updated `:root` tokens and base typography in `src/styles/global.scss` (`#ffffff` / `#f3f5f2` / `#eef0eb` / `#1b211e` / `#36433c` / `#525b55` / `#215b48` / `#a2b8ab` / `#d9ded9`), `font-synthesis: none`, tighter Latin heading tracking, and `#cfdfd5` / `#172b21` selection while preserving `Name Sans SC` for `:lang(zh)`.
+- Updated `AGENTS.md` styling section to match.
+- Validation: `npm run build`, `npm run check:content`, `npm run test:e2e` (32/32 passed after `npx playwright install chromium`), `git diff --check`, and independent read-only Reviewer `APPROVED`.
