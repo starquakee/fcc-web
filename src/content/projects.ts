@@ -6,12 +6,12 @@ export const projectsByLocale: Record<Locale, Project[]> = {
     {
       slug: "ai-academic-research-assistant",
       title: "AI Academic Research Assistant",
-      subtitle: "RAG engine and multi-agent research workflow",
+      subtitle: "Hybrid RAG, tool orchestration, and academic knowledge graph",
       summary:
-        "Built a retrieval-augmented research assistant with traceable citations, multi-agent orchestration, and a production-oriented Streamlit interface.",
+        "Built a PDF hybrid retrieval system using SQLite FTS5, FAISS, and RRF with source attribution, plus parallel tool registration and timeout-isolated orchestration across local knowledge bases and external academic search.",
       impact:
-        "The system focused on reducing hallucinations while staying usable for batch document analysis and long-running tasks.",
-      stack: ["Python", "RAG", "Agents", "Streamlit"],
+        "Constructed a SQLite academic graph covering papers, authors, venues, and citation links for multi-hop candidate expansion and explainable literature recommendations.",
+      stack: ["Python", "SQLite FTS5", "FAISS", "Hybrid RAG", "Knowledge Graph"],
       links: [],
     },
     {
@@ -51,11 +51,13 @@ export const projectsByLocale: Record<Locale, Project[]> = {
   zh: [
     {
       slug: "ai-academic-research-assistant",
-      title: "AI 学术研究助手",
-      subtitle: "基于 RAG 与多智能体的研究工作流",
-      summary: "构建了一个带可追踪引用的研究助手系统，结合多智能体协作和面向实际使用的 Streamlit 界面。",
-      impact: "这个系统重点解决幻觉问题，同时保证在批量文档分析和长任务场景下依然可用。",
-      stack: ["Python", "RAG", "Agents", "Streamlit"],
+      title: "AI 学术研究助理",
+      subtitle: "混合 RAG、工具编排与学术知识图谱",
+      summary:
+        "基于 SQLite FTS5、FAISS 与 RRF 构建 PDF 混合检索并支持来源溯源，设计工具注册与并行编排机制，通过超时隔离并发调度本地知识库与外部学术搜索。",
+      impact:
+        "基于 SQLite 构建涵盖论文、作者、期刊会议及引用关系的学术图谱，沿引用链多层扩展候选文献，保留关联路径与可解释推荐依据。",
+      stack: ["Python", "SQLite FTS5", "FAISS", "Hybrid RAG", "Knowledge Graph"],
       links: [],
     },
     {
