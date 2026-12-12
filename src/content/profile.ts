@@ -54,8 +54,8 @@ export const profilesByLocale: Record<Locale, Profile> = {
         logoSrc: "/media/logos/moonshot.webp",
         logoAlt: "Moonshot AI logo",
         body: [
-          "Shipped select-based dynamic tool loading for Kimi Work and Kimi Code (cutting token usage while maintaining quality) and built multi-agent Tower mode with async Git Worktree workers and read-only reviewer gates.",
-          "Built Kimi Claw diagnostic skills with SSH safety-intercept hooks (reducing bot support staffing from 6 to 1), developed a Hermes IM plugin, and lifted Kimi document parsing microservice success rate from 92% to 99% with overseas cluster deployment.",
+          "Worked on agent harness development for LLM products, focusing on dynamic tool use, multi-agent workflows, and plugin tooling.",
+          "Also contributed to document parsing services and engineering reliability for agentic applications.",
         ],
       },
       {
@@ -66,8 +66,8 @@ export const profilesByLocale: Record<Locale, Profile> = {
         logoSrc: "/media/logos/sangfor.png",
         logoAlt: "Sangfor logo",
         body: [
-          "Ran two-stage LoRA and full-parameter SFT with curriculum learning on Qwen3-30B-A3B and Qwen3-Next-80B-A3B for security log analysis, improving accuracy by 3%-21% across sample tiers.",
-          "Modified MoE expert routing during RLHF by combining fixed and routed experts, lifting accuracy on gray samples and complex logs by 4%-8%.",
+          "Worked on post-training for security-oriented large language models.",
+          "Focused on supervised fine-tuning (SFT), curriculum learning, and RLHF optimization.",
         ],
       },
       {
@@ -137,8 +137,8 @@ export const profilesByLocale: Record<Locale, Profile> = {
         logoSrc: "/media/logos/moonshot.webp",
         logoAlt: "月之暗面标志",
         body: [
-          "为 Kimi Work 与 Kimi Code 落地基于 select 的工具动态加载（显著降低 Token 消耗并参与技术报告撰写），并参与多 Agent Tower 模式开发，结合 Git Worktree 异步并行与只读 Reviewer 门禁提升复杂任务效率。",
-          "沉淀 Kimi Claw 诊断 Skill 与 SSH 安全拦截 Hook（将用户 Bot 故障客服由 6 人缩减至 1 人），开发 Hermes IM 插件；负责 Kimi 文档解析微服务与海外集群部署，将解析成功率由 92% 提升至 99%。",
+          "参与大模型产品的 Agent Harness 开发，聚焦工具调用、多 Agent 协作与插件生态建设。",
+          "同时参与文档解析服务维护与智能体应用的工程化支撑。",
         ],
       },
       {
@@ -149,8 +149,8 @@ export const profilesByLocale: Record<Locale, Profile> = {
         logoSrc: "/media/logos/sangfor.png",
         logoAlt: "深信服标志",
         body: [
-          "面向安全日志分析，对 Qwen3-30B-A3B 与 Qwen3-Next-80B-A3B 开展两阶段 LoRA/全参 SFT 与课程学习，黑灰白样本准确率提升 3%-21%。",
-          "在 RLHF 阶段改造 MoE 专家路由机制，结合固定专家激活与随机专家路由策略，灰样本与复杂日志准确率提升 4%-8%。",
+          "参与安全领域大模型的后训练相关工作。",
+          "主要覆盖 SFT、课程学习与 RLHF 训练优化。",
         ],
       },
       {
