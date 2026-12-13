@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 
 const COUNTER_NAMESPACE = "chenchen-feng-site";
 const COUNTER_KEY = "visits";
+const BASELINE_VISIT_OFFSET = 1000;
 const SESSION_KEY = "fcc-web:visit-recorded";
 const READ_RETRY_DELAY_MS = 600;
 
@@ -101,7 +102,7 @@ export function useVisitCounter() {
           nextCount = await readCounterWithRetry(readEndpoint, controller.signal);
         }
 
-        setCount(nextCount);
+        setCount(nextCount + BASELINE_VISIT_OFFSET);
         setHasError(false);
       } catch (error) {
         if (controller.signal.aborted) {
