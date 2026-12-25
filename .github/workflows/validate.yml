@@ -14,8 +14,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with:
           node-version: 22
           cache: npm
@@ -26,9 +26,10 @@ jobs:
       - run: npm run check:images
       - run: npm run build
       - run: npm run check:content
-      - run: npm run test:e2e
-      - uses: actions/upload-artifact@v4
-        if: failure()
+      - id: e2e
+        run: npm run test:e2e
+      - uses: actions/upload-artifact@v6
+        if: failure() && steps.e2e.outcome == 'failure'
         with:
           name: playwright-failure-report
           path: |
