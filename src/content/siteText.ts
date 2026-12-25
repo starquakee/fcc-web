@@ -28,6 +28,7 @@ type SiteText = {
     researchIdentity: string;
   };
   home: {
+    latestInternshipLabel: string;
     ctaPrimary: string;
     ctaSecondary: string;
     selectedWorkTitle: string;
@@ -91,6 +92,7 @@ export const siteText: Record<Locale, SiteText> = {
       researchIdentity: "Research Identity",
     },
     home: {
+      latestInternshipLabel: "Most recent internship",
       ctaPrimary: "View selected work",
       ctaSecondary: "Open CV",
       selectedWorkTitle: "Selected Work",
@@ -155,6 +157,7 @@ export const siteText: Record<Locale, SiteText> = {
       researchIdentity: "研究取向",
     },
     home: {
+      latestInternshipLabel: "最近一段实习",
       ctaPrimary: "查看精选内容",
       ctaSecondary: "打开简历",
       selectedWorkTitle: "精选内容",

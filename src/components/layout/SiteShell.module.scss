@@ -40,7 +40,7 @@
 
 .brand {
   font-family: var(--font-display);
-  font-weight: 600;
+  font-weight: var(--weight-heading);
   font-size: 1.12rem;
   letter-spacing: -0.04em;
   color: var(--ink);
@@ -54,8 +54,6 @@
 }
 
 .brand:lang(zh) {
-  font-family: var(--font-name);
-  font-weight: var(--weight-name);
   letter-spacing: var(--tracking-name);
 }
 
@@ -281,25 +279,34 @@
 
 @media (max-width: 820px) {
   .header {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.4rem;
-    padding: 0.75rem 0;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.25rem var(--space-1);
+    padding: var(--space-1) 0;
   }
 
   .headerActions {
-    width: 100%;
-    justify-content: space-between;
-    gap: 1rem;
+    display: contents;
+  }
+
+  .localeSwitch {
+    grid-area: 1 / 2;
   }
 
   .nav {
-    overflow-x: auto;
-    max-width: 100%;
-    padding-bottom: 0.2rem;
+    grid-column: 1 / -1;
+    flex-wrap: wrap;
+    gap: 0 clamp(0.5rem, 3.4vw, 1.5rem);
   }
 
   .navLink {
+    font-size: clamp(0.825rem, 3.85vw, 0.9rem);
     white-space: nowrap;
+  }
+}
+
+@media (max-width: 480px) {
+  .nav {
+    justify-content: space-between;
   }
 }

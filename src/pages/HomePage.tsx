@@ -28,8 +28,13 @@ export function HomePage() {
       value: profile.institution,
     },
     {
-      label: locale === "zh" ? "当前状态" : "Currently",
-      value: withoutSentenceStops(profile.availability),
+      label: text.home.latestInternshipLabel,
+      value: (
+        <span className="hero-internship">
+          <span>{profile.latestInternship.team}</span>
+          <span>{profile.latestInternship.period}</span>
+        </span>
+      ),
     },
     {
       label: locale === "zh" ? "联系方式" : "Contact",

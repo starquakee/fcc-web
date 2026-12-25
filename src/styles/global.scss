@@ -7,20 +7,11 @@
 
 /* ---------- 1. Tokens ---------- */
 
-/* Small Chinese subset for the name and greeting; license in public/fonts. */
-@font-face {
-  font-family: "Name Sans SC";
-  src: url("/fonts/name-sans-sc.woff") format("woff");
-  font-style: normal;
-  font-weight: 100 900;
-  font-display: swap;
-}
-
 :root {
   /* surfaces */
-  --paper: #ffffff;
+  --paper: #f9f9f7;
   --paper-raised: #eef0eb;
-  --paper-deep: #f3f5f2;
+  --paper-deep: #edefea;
   --paper-hover: rgba(27, 33, 30, 0.028);
 
   /* ink */
@@ -39,21 +30,23 @@
   /* type */
   --font-body: "Inter Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
   --font-display: var(--font-body);
-  --font-name: "Name Sans SC", var(--font-body);
-  --weight-name: 500;
-  --tracking-name: 0.03em;
+  --weight-heading: 620;
+  --weight-subheading: 600;
+  --tracking-name: 0.015em;
   --font-mono: "IBM Plex Mono", "SFMono-Regular", "Consolas", monospace;
 
   --text-display: clamp(2.5rem, 5.6vw, 4.75rem);
   --text-h1: clamp(2rem, 4vw, 3.15rem);
-  --text-section: clamp(1.6rem, 2.4vw, 2.15rem);
+  --text-section: clamp(1.875rem, 3.2vw, 2.65rem);
   --text-h2: clamp(1.4rem, 2.1vw, 1.8rem);
   --text-h3: clamp(1.125rem, 1.5vw, 1.35rem);
+  --leading-body: 1.6;
   --leading-heading: 1.3;
-  --tracking-heading: -0.04em;
+  --tracking-heading: -0.055em;
+  --tracking-subheading: -0.035em;
   --text-lede: clamp(1.05rem, 1.4vw, 1.2rem);
   --text-body: 1rem;
-  --text-meta: 0.75rem;
+  --text-meta: 0.8125rem;
 
   /* spacing */
   --space-1: 0.5rem;
@@ -93,7 +86,7 @@ body {
   color: var(--ink-soft);
   font-family: var(--font-body);
   font-size: var(--text-body);
-  line-height: 1.75;
+  line-height: var(--leading-body);
   background: var(--paper);
   font-synthesis: none;
   -webkit-font-smoothing: antialiased;
@@ -140,15 +133,21 @@ h1,
 h2,
 h3 {
   font-family: var(--font-display);
-  font-weight: 580;
+  font-weight: var(--weight-heading);
   color: var(--ink);
   line-height: var(--leading-heading);
   letter-spacing: var(--tracking-heading);
   overflow-wrap: break-word;
 }
 
-:lang(zh) {
-  --tracking-heading: 0;
+:root:lang(zh) {
+  --tracking-heading: -0.035em;
+  --tracking-subheading: 0;
+}
+
+h3 {
+  font-weight: var(--weight-subheading);
+  letter-spacing: var(--tracking-subheading);
 }
 
 .eyebrow {
@@ -220,7 +219,7 @@ h3 {
   margin: var(--space-2) 0 0;
   max-width: 60ch;
   font-size: var(--text-lede);
-  line-height: 1.7;
+  line-height: var(--leading-body);
   color: var(--ink-soft);
 }
 
@@ -259,7 +258,7 @@ h3 {
 .section-header__title {
   margin: 0;
   font-size: var(--text-section);
-  line-height: 1.2;
+  line-height: 1.15;
 }
 
 /* ---------- 6. Hero (home) ---------- */
@@ -272,15 +271,14 @@ h3 {
   margin: 0 0 calc(clamp(2rem, 4vw, 3.25rem) - 0.14em);
   font-size: var(--text-display);
   line-height: 1.1;
-  letter-spacing: -0.055em;
+  letter-spacing: -0.06em;
   text-wrap: balance;
 }
 
 .hero__title:lang(zh) {
-  font-family: var(--font-name);
-  font-weight: var(--weight-name);
+  font-size: clamp(2rem, 10vw, var(--text-display));
   letter-spacing: var(--tracking-name);
-  line-height: 1.18;
+  line-height: 1.12;
 }
 
 .hero__grid {
@@ -316,8 +314,24 @@ h3 {
 
 .hero-facts__value {
   color: var(--ink);
-  font-size: clamp(1.02rem, 1.25vw, 1.18rem);
-  line-height: 1.6;
+  font-size: var(--text-lede);
+  font-weight: 450;
+  letter-spacing: -0.018em;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
+.hero-internship {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 0.75rem;
+}
+
+.hero-internship > :last-child {
+  font-size: var(--text-body);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-muted);
 }
 
 .hero__portrait {
@@ -719,13 +733,10 @@ h3 {
 }
 
 .timeline-row__period {
-  font-family: var(--font-mono);
   font-size: 0.875rem;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
-  letter-spacing: 0.03em;
   color: var(--ink-muted);
-  line-height: 1.7;
   padding-top: 0.2rem;
 }
 
@@ -757,6 +768,8 @@ h3 {
 .timeline-row__body h3 {
   margin: 0;
   font-size: var(--text-h3);
+  font-weight: var(--weight-subheading);
+  letter-spacing: var(--tracking-subheading);
   line-height: var(--leading-heading);
 }
 
@@ -768,7 +781,6 @@ h3 {
 
 .timeline-row__body p {
   margin: 0;
-  line-height: 1.72;
 }
 
 /* ---------- 10. Memory ---------- */
@@ -823,10 +835,8 @@ h3 {
   flex-wrap: wrap;
   gap: var(--space-2);
   justify-content: space-between;
-  font-family: var(--font-mono);
   font-size: var(--text-meta);
   font-variant-numeric: tabular-nums;
-  letter-spacing: 0.08em;
   color: var(--ink-muted);
 }
 
@@ -877,7 +887,7 @@ h3 {
 .note-detail__copy p {
   margin: 0;
   font-size: var(--text-lede);
-  line-height: 1.7;
+  line-height: var(--leading-body);
 }
 
 .note-detail__hero-image {

@@ -122,6 +122,15 @@ for (const locale of ["en", "zh"] as const) {
         await expectMetadata(page, route, locale);
 
         if (route === "home" || route === "cv") await expectHeadingOrder(page);
+        if (route === "home") {
+          const internship = profilesByLocale[locale].latestInternship;
+          const row = page.locator(".hero-facts__row").filter({ hasText: siteText[locale].home.latestInternshipLabel });
+          await expect(row).toContainText(internship.team);
+          await expect(row).toContainText(internship.period);
+          await page.evaluate(() => document.fonts.ready);
+          const nav = page.getByRole("navigation");
+          expect(await nav.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
+        }
         if (route === "memory") {
           const images = page.locator("main article img");
           await expect(images).toHaveCount(listMemory(locale).length);

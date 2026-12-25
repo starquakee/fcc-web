@@ -30,7 +30,7 @@ export type Profile = {
   description: string;
   extendedBio: string;
   portrait: string;
-  availability: string;
+  latestInternship: { team: string; period: string };
   seoDescription: string;
   heroStats: Array<{ label: string; value: string }>;
   focusAreas: FocusArea[];
